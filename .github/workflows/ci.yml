@@ -32,6 +32,7 @@ jobs:
     timeout-minutes: 20
     env:
       APP_URL: http://localhost:3000
+      BRANCH_NAME: assistant-479fd4fa
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -54,6 +55,8 @@ jobs:
         run: >
           npx mabl tests run
           --labels pr-smoke
+          --workspace-id "${{ vars.MABL_WORKSPACE_ID }}"
           --url "$APP_URL"
           --environment-id "${{ vars.MABL_ENVIRONMENT_ID }}"
+          --mabl-branch "${{ env.BRANCH_NAME }}"
           --headless

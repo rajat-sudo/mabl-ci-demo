@@ -25,5 +25,6 @@ npm run lint
 |---|---|---|
 | `MABL_CLI_API_KEY` | Actions secret (also a Dependabot secret) | `ci.yml` – mabl "Command Line Interface" API key |
 | `MABL_CICD_API_KEY` | Actions secret | `deploy.yml` – mabl "CI/CD integration" API key |
+| `MABL_WORKSPACE_ID` | Actions variable | `ci.yml` |
 | `MABL_APPLICATION_ID` | Actions variable | `deploy.yml` |
 | `MABL_ENVIRONMENT_ID` | Actions variable | both workflows |
