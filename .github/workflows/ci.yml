@@ -55,7 +55,6 @@ jobs:
         run: >
           npx mabl tests run
           --labels pr-smoke
-          --workspace-id "${{ vars.MABL_WORKSPACE_ID }}"
           --url "$APP_URL"
           --environment-id "${{ vars.MABL_ENVIRONMENT_ID }}"
           --mabl-branch "${{ env.BRANCH_NAME }}"
