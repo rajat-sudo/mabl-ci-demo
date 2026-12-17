@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  pull_request:
+  merge_group:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+
+  mabl-ci:
+    name: mabl-ci
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      APP_URL: http://localhost:3000
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+
+      - name: Start app
+        run: |
+          npm start &
+          npx wait-on --timeout 60000 "$APP_URL"
+
+      - name: Authenticate mabl CLI
+        env:
+          MABL_API_KEY: ${{ secrets.MABL_CLI_API_KEY }}
+        run: npx mabl auth activate-key "$MABL_API_KEY"
+
+      - name: Run mabl PR smoke tests (headless, in this runner)
+        run: >
+          npx mabl tests run
+          --labels pr-smoke
+          --url "$APP_URL"
+          --environment-id "${{ vars.MABL_ENVIRONMENT_ID }}"
+          --headless

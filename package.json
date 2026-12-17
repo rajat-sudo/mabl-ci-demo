@@ -1,0 +1,23 @@
+{
+  "name": "mabl-ci-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Demo todo app with mabl end-to-end tests wired into a GitHub Actions CI/CD pipeline",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "lint": "eslint .",
+    "test:e2e": "mabl tests run --labels pr-smoke --url http://localhost:3000 --headless"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@mablhq/mabl-cli": "2.157.61",
+    "eslint": "10.17.0",
+    "globals": "17.15.0",
+    "wait-on": "9.5.1"
+  }
+}

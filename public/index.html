@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Todo Demo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <h1>Todos</h1>
+
+    <form id="new-todo-form" data-testid="new-todo-form">
+      <label for="new-todo" class="visually-hidden">New todo</label>
+      <input id="new-todo" data-testid="new-todo-input" placeholder="What needs to be done?" autocomplete="off" required>
+      <button type="submit" data-testid="add-todo-button">Add</button>
+    </form>
+
+    <nav class="filters" aria-label="Filter todos">
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="active" aria-pressed="false">Active</button>
+      <button type="button" data-filter="completed" aria-pressed="false">Completed</button>
+    </nav>
+
+    <ul id="todo-list" data-testid="todo-list" aria-label="Todo list"></ul>
+
+    <p id="todo-count" data-testid="todo-count" aria-live="polite">0 items left</p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

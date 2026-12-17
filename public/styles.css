@@ -1,0 +1,72 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #1f2430;
+  background: #f4f6fb;
+}
+
+.app {
+  max-width: 480px;
+  margin: 48px auto;
+  padding: 24px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 8%);
+}
+
+form {
+  display: flex;
+  gap: 8px;
+}
+
+input[type='text'],
+#new-todo {
+  flex: 1;
+  padding: 8px 10px;
+  font-size: 16px;
+}
+
+button {
+  cursor: pointer;
+  padding: 6px 12px;
+}
+
+.filters {
+  display: flex;
+  gap: 6px;
+  margin: 16px 0;
+}
+
+.filters [aria-pressed='true'] {
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid #e3e7f0;
+}
+
+li span {
+  flex: 1;
+}
+
+li.done span {
+  text-decoration: line-through;
+  color: #8a91a5;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
