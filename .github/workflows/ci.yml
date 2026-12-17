@@ -57,5 +57,4 @@ jobs:
           --labels pr-smoke
           --url "$APP_URL"
           --environment-id "${{ vars.MABL_ENVIRONMENT_ID }}"
-          --mabl-branch "${{ env.BRANCH_NAME }}"
           --headless
