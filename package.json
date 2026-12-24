@@ -15,7 +15,7 @@
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
-    "@mablhq/mabl-cli": "2.157.61",
+    "@mablhq/mabl-cli": "2.158.17",
     "eslint": "10.17.0",
     "globals": "17.15.0",
     "wait-on": "9.5.1"
